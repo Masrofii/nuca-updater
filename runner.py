@@ -132,9 +132,31 @@ def run_cmd(args, timeout):
         return None, f"runner error: {e}"
 
 
+DIRS_URL = "https://raw.githubusercontent.com/Masrofii/nuca-updater/main/dirs.json"
+
+
+def refresh_dirs():
+    """Pull the latest corner directions from the repo at the start of every
+    cycle, so direction fixes go live without an image rebuild. Any failure
+    keeps the local dirs.json and never fails the cycle."""
+    try:
+        req = urllib.request.Request(DIRS_URL, headers={"User-Agent": "nuca-updater"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        if not isinstance(data, dict) or "4813" not in data:
+            print("dirs.json refresh: unexpected content, keeping local file", flush=True)
+            return
+        with open(os.path.join(BASE, "dirs.json"), "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        print("dirs.json refreshed from repo", flush=True)
+    except Exception as e:  # noqa: BLE001 - never fail the cycle over this
+        print(f"dirs.json refresh failed ({e}); keeping local file", flush=True)
+
+
 def run_cycle():
     set_state(cycle_running=True, last_cycle_start=now_iso(),
               update_status="running", publish_status="pending")
+    refresh_dirs()
     code, tail = run_cmd([sys.executable, "nuca_app.py", "--update"], UPDATE_TIMEOUT)
     if code is None:
         upd_status = "failed (timeout/error)"
