@@ -1,0 +1,366 @@
+[
+ {
+  "id": 3611,
+  "name": "منطقة 145 فدان — شمال السليمانية",
+  "short": "شمال السليمانية",
+  "city": "مدينة سفنكس الجديدة",
+  "egpMeter": 8135,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=3611",
+  "mapNote": "المخطط على شكل معين مائل: محوره الطولي شمالي غربي — جنوبي شرقي، وطريق الصحراوي أسفل يمين الخريطة. الخدمات في قلب المخطط وجنوبه.",
+  "eval": {
+   "services": 5,
+   "prestige": 7,
+   "resale": 7.5,
+   "build": 4,
+   "location": 8.5,
+   "transport": 2.5,
+   "goods": 2,
+   "climate": 3
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + دورين",
+   "floors_num": 3,
+   "set_f": 3,
+   "set_b": 5,
+   "set_s": 3,
+   "ratio": 1.5
+  }
+ },
+ {
+  "id": 4818,
+  "name": "الحي الأول",
+  "short": "الحي الأول",
+  "city": "مدينة سفنكس الجديدة",
+  "egpMeter": 8220,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=4818",
+  "mapNote": "المخطط مستطيل مائل بمحور شمالي شرقي — جنوبي غربي، تحيط به أراضي الخدمات (الوردي) من الشمال الغربي، ومدخله الرئيسي عند الدوار في الوسط الغربي.",
+  "eval": {
+   "services": 5,
+   "prestige": 6.5,
+   "resale": 7,
+   "build": 4.5,
+   "location": 9,
+   "transport": 2.5,
+   "goods": 2,
+   "climate": 3
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + دورين",
+   "floors_num": 3,
+   "set_f": 3,
+   "set_b": 5,
+   "set_s": 3,
+   "ratio": 1.5
+  }
+ },
+ {
+  "id": 3586,
+  "name": "منطقة عمراني 2 جنوب طريق الواحات",
+  "short": "عمراني 2 جنوب الواحات",
+  "city": "مدينة أكتوبر الجديدة",
+  "egpMeter": 7725,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=3586",
+  "mapNote": "الخريطة الرسمية للهيئة (بعنوان: منطقة عمراني 2 – الحي 1): بلوكات على شكل حلقات حول شوارع داخلية، وأراضي خدمات على الحدين الشمالي والجنوبي. أعيد تجميعها من بلاطات العرض الأصلية بدقة 1600×1131 (أقصى دقة يوفرها المصدر لهذه المنطقة).",
+  "eval": {
+   "services": 5.5,
+   "prestige": 4,
+   "resale": 7.5,
+   "build": 6,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + 3 أدوار",
+   "floors_num": 4,
+   "set_f": 3,
+   "set_b": 4,
+   "set_s": 3,
+   "ratio": 2.0
+  }
+ },
+ {
+  "id": 3795,
+  "name": "منطقة عمراني 2 - الحي الثاني",
+  "short": "عمراني 2 الحي الثاني",
+  "city": "مدينة أكتوبر الجديدة",
+  "egpMeter": 7725,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=3795",
+  "mapNote": "الخريطة الرسمية للهيئة: شبكة مستطيلة منتظمة، وشريط أراضي خدمات على الحد الشمالي وآخر على الجنوبي، وكتل خدمات داخلية. أعيد تجميعها من بلاطات العرض الأصلية بدقة 2228×1575.",
+  "eval": {
+   "services": 6,
+   "prestige": 4,
+   "resale": 7.5,
+   "build": 6,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + 3 أدوار",
+   "floors_num": 4,
+   "set_f": 3,
+   "set_b": 4,
+   "set_s": 3,
+   "ratio": 2.0
+  }
+ },
+ {
+  "id": 3585,
+  "name": "المجاورة التاسعة - منطقة (2)",
+  "short": "المجاورة التاسعة",
+  "city": "مدينة أكتوبر الجديدة",
+  "egpMeter": 6940,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=3585",
+  "mapNote": "الخريطة الرسمية للهيئة: مخطط مائل بمحور شمالي شرقي – جنوبي غربي حول كتلة خدمات مركزية، وأرقام القطع ظاهرة على الخريطة (المعروض في الجدول 104 قطع من إجمالي قطع المخطط). أعيد تجميعها من بلاطات العرض الأصلية بدقة 2228×1575.",
+  "eval": {
+   "services": 6.5,
+   "prestige": 5,
+   "resale": 7.5,
+   "build": 6.5,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 45,
+   "floors": "بدروم + أرضي + دورين",
+   "floors_num": 3,
+   "set_f": 3,
+   "set_b": 4,
+   "set_s": 3,
+   "ratio": 1.35
+  }
+ },
+ {
+  "id": 4809,
+  "name": "المرحلة الحادية عشر - غرب الحى 28 - حدائق العاشر",
+  "short": "غرب الحى - منطقة 1",
+  "city": "مدينة حدائق العاشر",
+  "egpMeter": 10000,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=4809",
+  "mapNote": "خريطة رسمية مجمعة من بلاطات DeepZoom بموقع الهيئة.",
+  "eval": {
+   "services": 5.5,
+   "prestige": 4.5,
+   "resale": 7.5,
+   "build": 6.5,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + 3 أدوار",
+   "floors_num": 4,
+   "set_f": 3,
+   "set_b": 4,
+   "set_s": 3,
+   "ratio": 2.0
+  }
+ },
+ {
+  "id": 4810,
+  "name": "المرحلة الحادية عشر - غرب الحى 28 - حدائق العاشر",
+  "short": "غرب الحى 28 - منطقة 2",
+  "city": "مدينة حدائق العاشر",
+  "egpMeter": 10000,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=4810",
+  "mapNote": "خريطة رسمية مجمعة من بلاطات DeepZoom بموقع الهيئة.",
+  "eval": {
+   "services": 5.5,
+   "prestige": 4.5,
+   "resale": 7.5,
+   "build": 6.5,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + 3 أدوار",
+   "floors_num": 4,
+   "set_f": 3,
+   "set_b": 4,
+   "set_s": 3,
+   "ratio": 2.0
+  }
+ },
+ {
+  "id": 4811,
+  "name": "المرحلة الحادية عشر - غرب الحى 28 - حدائق العاشر",
+  "short": "غرب الحى 28 - منطقة 3",
+  "city": "مدينة حدائق العاشر",
+  "egpMeter": 10000,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=4811",
+  "mapNote": "خريطة رسمية مجمعة من بلاطات DeepZoom بموقع الهيئة.",
+  "eval": {
+   "services": 5.5,
+   "prestige": 4.5,
+   "resale": 7.5,
+   "build": 6.5,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + 3 أدوار",
+   "floors_num": 4,
+   "set_f": 3,
+   "set_b": 4,
+   "set_s": 3,
+   "ratio": 2.0
+  }
+ },
+ {
+  "id": 4812,
+  "name": "المرحلة الحادية عشر - غرب الحى 28 - حدائق العاشر",
+  "short": "غرب الحى 28 - منطقة 4",
+  "city": "مدينة حدائق العاشر",
+  "egpMeter": 10000,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=4812",
+  "mapNote": "خريطة رسمية مجمعة من بلاطات DeepZoom بموقع الهيئة.",
+  "eval": {
+   "services": 5.5,
+   "prestige": 4.5,
+   "resale": 7.5,
+   "build": 6.5,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + 3 أدوار",
+   "floors_num": 4,
+   "set_f": 3,
+   "set_b": 4,
+   "set_s": 3,
+   "ratio": 2.0
+  }
+ },
+ {
+  "id": 4813,
+  "name": "المرحلة الحادية عشر - غرب الحى 28 - حدائق العاشر",
+  "short": "غرب الحى 28 - منطقة 5",
+  "city": "مدينة حدائق العاشر",
+  "egpMeter": 10000,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=4813",
+  "mapNote": "خريطة رسمية مجمعة من بلاطات DeepZoom بموقع الهيئة.",
+  "eval": {
+   "services": 5.5,
+   "prestige": 4.5,
+   "resale": 7.5,
+   "build": 6.5,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + 3 أدوار",
+   "floors_num": 4,
+   "set_f": 3,
+   "set_b": 4,
+   "set_s": 3,
+   "ratio": 2.0
+  }
+ },
+ {
+  "id": 4814,
+  "name": "المرحلة الحادية عشر - قرية المعرفة - حدائق العاشر",
+  "short": "قرية المعرفة - منطقة A",
+  "city": "مدينة حدائق العاشر",
+  "egpMeter": 9900,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=4814",
+  "mapNote": "خريطة رسمية مجمعة من بلاطات DeepZoom بموقع الهيئة.",
+  "eval": {
+   "services": 5.5,
+   "prestige": 5,
+   "resale": 7.5,
+   "build": 5.5,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + 3 أدوار",
+   "floors_num": 4,
+   "set_f": 3,
+   "set_b": 5,
+   "set_s": 3,
+   "ratio": 2.0
+  }
+ },
+ {
+  "id": 4815,
+  "name": "المرحلة الحادية عشر - قرية المعرفة - حدائق العاشر",
+  "short": "قرية المعرفة - منطقة B",
+  "city": "مدينة حدائق العاشر",
+  "egpMeter": 9900,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=4815",
+  "mapNote": "خريطة رسمية مجمعة من بلاطات DeepZoom بموقع الهيئة.",
+  "eval": {
+   "services": 5.5,
+   "prestige": 5,
+   "resale": 7.5,
+   "build": 5.5,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + 3 أدوار",
+   "floors_num": 4,
+   "set_f": 3,
+   "set_b": 5,
+   "set_s": 3,
+   "ratio": 2.0
+  }
+ },
+ {
+  "id": 4816,
+  "name": "المرحلة الحادية عشر - قرية المعرفة - حدائق العاشر",
+  "short": "قرية المعرفة - منطقة C",
+  "city": "مدينة حدائق العاشر",
+  "egpMeter": 9900,
+  "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=4816",
+  "mapNote": "خريطة رسمية مجمعة من بلاطات DeepZoom بموقع الهيئة.",
+  "eval": {
+   "services": 5.5,
+   "prestige": 5,
+   "resale": 7.5,
+   "build": 5.5,
+   "location": 7.5,
+   "transport": 5,
+   "goods": 3.5,
+   "climate": 2.5
+  },
+  "cond": {
+   "build_pct": 50,
+   "floors": "بدروم + أرضي + 3 أدوار",
+   "floors_num": 4,
+   "set_f": 3,
+   "set_b": 5,
+   "set_s": 3,
+   "ratio": 2.0
+  }
+ }
+]

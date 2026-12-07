@@ -1,0 +1,101 @@
+
+
+<div class="topbar"><div class="topbar-in">
+<div class="logo">🏡 أراضي NUCA<small>هيئة المجتمعات العمرانية الجديدة — مقارنة وترتيب تفاعلي</small></div>
+<div class="seg" id="tabs"></div>
+<button id="themeBtn" class="iconbtn" title="الوضع الليلي / النهاري" aria-label="تبديل المظهر">🌙</button>
+</div></div>
+
+<div class="wrap">
+<div class="hero" id="zoneHead"></div>
+
+<div class="sec">
+<div class="sec-h"><h2>🎛️ لوحة التحكم والمزامنة</h2><span class="hint">حالة البيانات وآخر تحديث والنشر والتحديث التلقائي</span></div>
+<div id="panelBody"></div>
+</div>
+
+<div class="sec">
+<div class="sec-h"><h2>🏙️ تقييم المدن والمناطق</h2><span class="hint">معايير استرشادية من بحث سوق — تدخل في النقاط بوزن 25 من 100 (انظر شرح العدالة تحت)</span></div>
+<div id="cityEval"></div>
+</div>
+
+<div class="sec">
+<div class="sec-h"><h2>⭐ أفضل الاختيارات المتاحة</h2><span class="hint">اضغط أي بطاقة تنقلك لصف القطعة في الجدول</span></div>
+<div class="picks" id="picks"></div>
+</div>
+
+<div class="sec">
+<div class="sec-h"><h2>🧭 جدول النواصي — باتجاه الهواء والمساحة</h2><span class="hint">النواصي بس • شمال شرق ثم شمال غرب (الشرق أهم) • كل مجموعة بالمساحة الأكبر أولاً</span></div>
+<div id="cornersBoard"></div>
+</div>
+
+<div class="sec"><details class="howto"><summary>⚖️ إزاي الترتيب بقى عادل؟ وطريقة حساب النقاط (100)</summary>
+<b>المشكلة قبل كده:</b> القيمة والمساحة كانت بتتقاس جوه كل منطقة لوحدها، فأرخص قطعة في منطقة غالية كانت تاخد درجة قيمة أعلى من قطعة أرخص منها فعلياً في منطقة تانية، ونقاط المدينة (54) كانت بتغرق مميزات القطعة نفسها.<br>
+<b>الحل دلوقتي — القطعة 65 نقطة + شروط البناء 10 نقاط + المدينة 25 نقطة:</b><br>
+• <b>القيمة السعرية حتى 25</b> — بتتقاس على مستوى <b>كل المناطق مع بعض</b> (أرخص إجمالي في الكل ياخد الدرجة الكاملة).<br>
+• <b>النواصي حتى 15</b> و<b>الحدائق حتى 12</b> — حسب قيمة التميز الرسمية الفعلية.<br>
+• <b>المساحة الجيدة حتى 13</b> — بتتقاس على مستوى الكل برضه، مش جوه المنطقة بس.<br>
+• <b>فرز بالضغط على عناوين الجدول</b> — اضغط عنوان أي عمود للفرز بيه، واضغط تاني لعكس الاتجاه: «المميزات» يجيب النواصي الأول، و«🌬️ الهواء» يرتب بأفضلية التهوية، و«المساحة» للأكبر أولاً، وهكذا في السعر والدفعة وباقي الأعمدة.<br>
+• <b>شروط البناء حتى 10</b> — من لوحة كل مشروع الرسمية في موقع الهيئة: المساحة البنائية اللي تقدر تبنيها فعلياً = نسبة البناء × عدد الأدوار (الأرضي + المتكررة). أفضل مشروع (50% × 4 أدوار = 200% من الأرض) ياخد العشرة كاملة والباقي يتناسب معاه.<br>
+• <b>المدينة والمنطقة حتى 25</b> — نفس معايير البحث الثمانية (خدمات، رقي، إعادة بيع، بناء قريب، موقع، مواصلات، سلع، جو) مضغوطة من 54 إلى 25 عشان تفضل عامل مساعد مش العامل الحاسم.<br>
+• <b>التوفر مش نقاط</b> — كل القطع المعروضة هنا جاية من عرض «المتاحة فقط» في موقع الهيئة نفسه؛ القطع المحجوزة نهائياً (غير متاحة) في عرض منفصل بالموقع ومش مضمنة هنا. بعض القطع المتاحة عليها «حجز مبدئى» قائم (حجز أولي من متقدم آخر، مش حجز نهائي) — دي علامة معلومة تقدر تفلتر عليها، وعند تساوي النقاط تتقدم القطعة الحرة بالكامل.<br>
+<span class="mut">اتجاه الرياح: الرياح السائدة في مصر شمالية غربية أغلب السنة، فالنواصي والواجهات الشمالية/الشمالية الغربية أفضل تهوية — تقدير عام من الخرائط، مش قياس واجهة لكل قطعة.</span>
+</details></div>
+
+<div class="sec">
+<button class="btn" id="filterToggle">🔎 إظهار / إخفاء الفلاتر</button>
+<div class="layout">
+<aside class="panel filters" id="filtersPanel">
+<div class="sec-h"><h2>🔎 الفلاتر</h2></div>
+<div class="fgroup"><label>بحث برقم القطعة</label><input id="fSearch" type="text" placeholder="مثال: 105"></div>
+<div class="fgroup"><label>الفرز</label><select id="fSort">
+<option value="score">⭐ بالنقاط (الأحسن أولاً)</option>
+<option value="dist">التميز الرسمي الأعلى</option>
+<option value="corner">النواصي أولاً</option>
+<option value="wind">🌬️ أفضلية الهواء والتهوية</option>
+<option value="priceAsc">السعر الإجمالي الأقل ($)</option>
+<option value="downAsc">الدفعة المقدمة الأقل ($)</option>
+<option value="meterAsc">سعر المتر الإجمالي الأقل</option>
+<option value="areaDesc">المساحة الأكبر</option>
+<option value="egpAsc">السعر التقريبي بالجنيه الأقل</option>
+</select></div>
+<div class="fgroup"><label>حد أقصى للسعر الإجمالي ($): <span id="maxPriceVal"></span></label>
+<input id="fMaxPrice" type="range" step="500"><input id="fMaxPriceNum" type="number" step="500" style="margin-top:6px"></div>
+<div class="fgroup"><label>حد أقصى للدفعة المقدمة ($)</label><input id="fMaxDown" type="number" placeholder="بدون حد"></div>
+<div class="fgroup"><label>حد أقصى تقريبي بالجنيه (مليون)</label><input id="fMaxEgp" type="number" step="0.1" placeholder="مثال: 4.5"></div>
+<div class="fgroup"><label>المساحة (م²)</label><div class="frow"><input id="fMinArea" type="number" placeholder="من"><input id="fMaxArea" type="number" placeholder="إلى"></div></div>
+<div class="fgroup"><label>عرض</label><select id="fShow"><option value="all">الكل</option><option value="free">بدون حجز مبدئى فقط (حرة بالكامل)</option><option value="pre">عليها حجز مبدئى قائم فقط</option></select></div>
+<div class="fgroup"><label>المميزات</label>
+<label class="chk"><input type="checkbox" id="fCorner"> ناصية</label>
+<label class="chk"><input type="checkbox" id="fGarden"> مطلة على حدائق</label>
+<label class="chk"><input type="checkbox" id="fAnyDist"> أي تميز رسمي</label>
+<label class="chk"><input type="checkbox" id="fNoDist"> بدون تميز (الأرخص)</label></div>
+<button class="btn block" id="fCsv">⬇ تنزيل النتيجة CSV</button>
+<button class="btn ghost block" id="fReset">↺ إعادة ضبط</button>
+<div class="note" id="stats"></div>
+</aside>
+
+<div>
+<div class="panel" style="margin-bottom:15px">
+<div class="sec-h"><h2>🗺️ الخريطة الرسمية</h2><span class="hint">اسحب للتحريك • عجلة الفأرة أو + / − للتكبير</span></div>
+<div class="mapchips" id="mapChips"></div>
+<div id="maps"></div>
+<div class="note" id="mapnote"></div>
+</div>
+<div class="panel">
+<div class="sec-h"><h2>📋 كل القطع</h2><span class="hint">اضغط أي صف لعرض ترتيب القطعة وتفاصيلها</span></div>
+<div class="tblwrap"><table>
+<thead><tr><th>#</th><th class="sortable" data-sk="plot">القطعة<span class="sarr"></span></th><th class="zonecol">المدينة • المنطقة</th><th class="sortable" data-sk="score">ترتيبها العام<span class="sarr"></span></th><th class="sortable" data-sk="score">النقاط<span class="sarr"></span></th><th>الحالة</th><th class="sortable" data-sk="corner" title="اضغط: النواصي أولاً">المميزات<span class="sarr"></span></th><th class="sortable" data-sk="wind" title="اضغط: أفضل تهوية أولاً">🌬️ الهواء<span class="sarr"></span></th><th class="reasons-h">ليه الترتيب ده؟</th><th class="sortable" data-sk="area">المساحة م²<span class="sarr"></span></th><th class="sortable" data-sk="meter">المتر $<span class="sarr"></span></th><th class="sortable" data-sk="price">الإجمالي $<span class="sarr"></span></th><th class="sortable" data-sk="egp">تقريباً ج.م<span class="sarr"></span></th><th class="sortable" data-sk="down">الدفعة $<span class="sarr"></span></th></tr></thead>
+<tbody id="tbody"></tbody>
+</table></div>
+<div class="pager" id="pager"></div>
+<div class="note">سعر المتر الإجمالي = الأساسي + التميز. الإجمالي بالجنيه = الإجمالي بالدولار × (سعر المتر المعلن بالجنيه ÷ الأساسي بالدولار) — تقريبي للاسترشاد.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<footer><span id="footUpd"></span>المصدر: موقع هيئة المجتمعات العمرانية الجديدة lands.nuca.gov.eg — 13 منطقة في 3 مدن (سفنكس الجديدة وأكتوبر الجديدة وحدائق العاشر)، سُحبت البيانات بالكامل في 26 نوفمبر 2026 من عرض «القطع المتاحة فقط» في كل منطقة. التوفر والأسعار لحظة السحب وقد تتغير؛ تأكد من صفحة المنطقة قبل الحجز. النقاط أداة مساعدة للمقارنة وليست تقييماً رسمياً، ودرجات المدن تقييم استرشادي من بحث سوق.</footer>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+

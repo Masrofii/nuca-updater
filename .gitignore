@@ -1,0 +1,6 @@
+__pycache__
+logs
+status.json
+vercel_token.txt
+api_token.txt
+data/backups
