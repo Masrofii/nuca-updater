@@ -76,10 +76,34 @@ def zone_counts():
     return counts
 
 
+def zone_results():
+    """Latest per-zone refresh outcome from nuca_app's history.json."""
+    path = os.path.join(BASE, "history.json")
+    latest = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            hist = json.load(f)
+    except Exception:
+        return latest
+    for rec in hist:
+        if rec.get("kind") != "refresh":
+            continue
+        zid = str(rec.get("zone"))
+        latest[zid] = {
+            "status": rec.get("status"),
+            "old": rec.get("old"),
+            "new": rec.get("new"),
+            "error": rec.get("error"),
+            "ts": rec.get("ts"),
+        }
+    return latest
+
+
 def save_status():
     try:
         snap = dict(_state)
         snap["zones"] = zone_counts()
+        snap["zone_results"] = zone_results()
         snap["status_time"] = now_iso()
         with open(STATUS_FILE, "w", encoding="utf-8") as f:
             json.dump(snap, f, ensure_ascii=False, indent=1)
@@ -166,8 +190,11 @@ def render_html():
     with _lock:
         s = dict(_state)
     s["zones"] = zone_counts()
+    results = zone_results()
     rows = "".join(
-        f"<tr><td>{zid}</td><td>{'?' if n is None else n}</td></tr>"
+        f"<tr><td>{zid}</td><td>{'?' if n is None else n}</td>"
+        f"<td>{(results.get(zid) or {}).get('status') or ''}</td>"
+        f"<td>{((results.get(zid) or {}).get('error') or '').replace('<', '&lt;')}</td></tr>"
         for zid, n in sorted(s["zones"].items())
     )
     total = sum(n for n in s["zones"].values() if n)
@@ -186,7 +213,7 @@ Last cycle: {s['last_cycle_start']} &rarr; {s['last_cycle_finish']}</p>
 <p>Update: <b>{s['update_status']}</b> (exit {s['update_exit']})<br>
 Publish: <b>{s['publish_status']}</b> (exit {s['publish_exit']})</p>
 <h2>Zones (total {total} plots)</h2>
-<table><tr><th>Zone</th><th>Plots</th></tr>{rows}</table>
+<table><tr><th>Zone</th><th>Plots</th><th>Last refresh</th><th>Error</th></tr>{rows}</table>
 <h2>Update output (tail)</h2><pre>{(s['update_tail'] or '').replace('<','&lt;')}</pre>
 <h2>Publish output (tail)</h2><pre>{(s['publish_tail'] or '').replace('<','&lt;')}</pre>
 <p><a href="/status.json" style="color:#9cf">status.json</a></p>
@@ -199,6 +226,7 @@ class Handler(BaseHTTPRequestHandler):
             with _lock:
                 snap = dict(_state)
             snap["zones"] = zone_counts()
+            snap["zone_results"] = zone_results()
             snap["status_time"] = now_iso()
             body = json.dumps(snap, ensure_ascii=False, indent=1).encode()
             ctype = "application/json; charset=utf-8"
