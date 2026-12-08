@@ -14,15 +14,22 @@ Also self-pings RENDER_EXTERNAL_URL every 600s (when set) to delay
 free-tier spin-down. State lives in memory and is mirrored to
 status.json next to this file.
 """
+import io
 import json
+import math
 import os
+import re
 import subprocess
 import sys
 import threading
 import time
+import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from PIL import Image
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 STATUS_FILE = os.path.join(BASE, "status.json")
@@ -130,6 +137,112 @@ def run_cmd(args, timeout):
         return None, f"TIMEOUT after {timeout}s\n{out[-2000:]}"
     except Exception as e:  # noqa: BLE001 - record anything, never crash the loop
         return None, f"runner error: {e}"
+
+
+# --- Phase-11 new-zone map harvest (bounded allowlist) ---------------------
+# GET /map/<zid>.jpg serves a stitched web-size map image for the phase-11
+# zones that have available plots in the atlas. Render can reach NUCA; the
+# atlas VM cannot. Fixed allowlist only — not an open proxy.
+MAP_ZONES = {3582, 3698, 3699, 3780, 3796, 3797, 3798, 3799}
+MAP_CACHE = os.path.join(BASE, "maps_cache")
+MAP_MAX_W = 2600
+_map_building = set()
+_map_lock = threading.Lock()
+_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+_SITE = "https://lands.nuca.gov.eg"
+
+
+def _http_get(url, timeout=60, tries=3):
+    last = None
+    for _ in range(tries):
+        try:
+            with urllib.request.urlopen(
+                    urllib.request.Request(url, headers=_UA), timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(1.5)
+    raise last
+
+
+def _build_map(zid):
+    """Stitch the zone's DeepZoom map at a web-friendly level and cache it."""
+    os.makedirs(MAP_CACHE, exist_ok=True)
+    path = os.path.join(MAP_CACHE, f"zone{zid}_map.jpg")
+    page_url = f"{_SITE}/ar/ViewZone.aspx?ID={zid}"
+    html = _http_get(page_url).decode("utf-8", "replace")
+    m = re.search(r'TileSource\s*=\s*["\']([^"\']+)["\']', html)
+    if not m:
+        raise RuntimeError(f"zone {zid}: no TileSource on page")
+    rel = m.group(1).strip()
+    if rel.startswith("http"):
+        xml_url = rel
+    elif "Images/" in rel:
+        xml_url = urllib.parse.urljoin(page_url, rel)
+    else:
+        xml_url = f"{_SITE}/Images/DataImages/{rel}"
+    xml = _http_get(xml_url).decode("utf-8", "replace")
+    W = int(re.search(r'Width="(\d+)"', xml).group(1))
+    H = int(re.search(r'Height="(\d+)"', xml).group(1))
+    TS = int(re.search(r'TileSize="(\d+)"', xml).group(1))
+    max_level = math.ceil(math.log2(max(W, H)))
+    level = max_level
+    while level > 0 and math.ceil(W / 2 ** (max_level - level)) > 3400:
+        level -= 1
+    div = 2 ** (max_level - level)
+    Wl, Hl = math.ceil(W / div), math.ceil(H / div)
+    folder = xml_url[:-4] + "_files"
+    cols, rows = math.ceil(Wl / TS), math.ceil(Hl / TS)
+
+    def fetch(xy):
+        x, y = xy
+        try:
+            data = _http_get(f"{folder}/{level}/{x}_{y}.jpg", timeout=40)
+            t = Image.open(io.BytesIO(data))
+            t.load()
+            return x, y, t
+        except Exception:  # noqa: BLE001
+            return x, y, None
+
+    img = Image.new("RGB", (Wl, Hl))
+    missing = 0
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        for x, y, t in ex.map(fetch, [(x, y) for y in range(rows) for x in range(cols)]):
+            if t is None:
+                missing += 1
+                continue
+            img.paste(t, (x * TS - (1 if x > 0 else 0), y * TS - (1 if y > 0 else 0)))
+    if Wl > MAP_MAX_W:
+        img = img.resize((MAP_MAX_W, round(Hl * MAP_MAX_W / Wl)), Image.LANCZOS)
+    img.save(path, quality=88, optimize=True)
+    print(f"map {zid}: source {W}x{H} level {level} ({Wl}x{Hl}) "
+          f"tiles {cols * rows} missing {missing} -> {os.path.getsize(path) // 1024} KB",
+          flush=True)
+    return path
+
+
+def ensure_map(zid):
+    """Return the cached map path, building it in the background if needed.
+    Returns None while a build is in progress."""
+    path = os.path.join(MAP_CACHE, f"zone{zid}_map.jpg")
+    if os.path.exists(path):
+        return path
+    with _map_lock:
+        if zid in _map_building:
+            return None
+        _map_building.add(zid)
+
+    def job():
+        try:
+            _build_map(zid)
+        except Exception as e:  # noqa: BLE001
+            print(f"map {zid}: FAILED {e}", flush=True)
+        finally:
+            with _map_lock:
+                _map_building.discard(zid)
+
+    threading.Thread(target=job, daemon=True).start()
+    return None
 
 
 DIRS_URL = "https://raw.githubusercontent.com/Masrofii/nuca-updater/main/dirs.json"
@@ -244,6 +357,25 @@ Publish: <b>{s['publish_status']}</b> (exit {s['publish_exit']})</p>
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        mm = re.match(r"^/map/(\d+)\.jpg$", self.path.split("?")[0])
+        if mm and int(mm.group(1)) in MAP_ZONES:
+            path = ensure_map(int(mm.group(1)))
+            if path is None:
+                body = b"building - retry shortly"
+                self.send_response(202)
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            with open(path, "rb") as f:
+                body = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if self.path.startswith("/status.json"):
             with _lock:
                 snap = dict(_state)
